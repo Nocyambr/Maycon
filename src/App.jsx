@@ -41,6 +41,13 @@ function App() {
     setNotificacaoPedido(true);
   }
 
+  function atualizarBusca(valor) {
+    setTermoBusca(valor);
+    if (valor.trim() && paginaAtual !== "cardapio") {
+      setPaginaAtual("cardapio");
+    }
+  }
+
   const baseFiltrada = produtos.filter((pastel) => 
     pastel.nome.toLowerCase().includes(termoBusca.toLowerCase())
   );
@@ -59,6 +66,7 @@ function App() {
   return (
     <div>
       <Checkout 
+        key={produtoEmCompra?.nome ?? 'checkout-closed'}
         produto={produtoEmCompra} 
         fechar={() => setProdutoEmCompra(null)} 
         aoFinalizarSucesso={mostrarPedidoPreparando}
@@ -73,8 +81,9 @@ function App() {
       {paginaAtual !== "inicio" && (
         <Header 
           mudarPagina={trocarPagina} 
+          paginaAtual={paginaAtual}
           termoBusca={termoBusca}
-          setTermoBusca={setTermoBusca}
+          setTermoBusca={atualizarBusca}
         />
       )}
       
